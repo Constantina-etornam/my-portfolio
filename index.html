@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Constantina Etornam Afi | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet" />
+
+<style>
+/* ═══════════════════════════════════════
+   ROOT VARIABLES
+═══════════════════════════════════════ */
+:root {
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --deep: #0d0d0d;
+  --off-white: #f7f3ee;
+  --warm-grey: #8a8480;
+  --accent: #b85c38;
+  --cream: #f0ebe3;
+  --mid: #1a1a1a;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--deep);
+  color: var(--off-white);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* ═══════════════════════════════════════
+   NAV
+═══════════════════════════════════════ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 4rem;
+  background: linear-gradient(to bottom, rgba(13,13,13,0.96), transparent);
+  backdrop-filter: blur(4px);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--off-white);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  transition: opacity 0.3s, color 0.3s;
+}
+.nav-links a:hover { opacity: 1; color: var(--gold); }
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+#hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 0 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(184,92,56,0.06) 0%, transparent 60%);
+}
+.hero-line {
+  position: absolute;
+  top: 0; right: 42%;
+  width: 1px; height: 100%;
+  background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.3) 30%, rgba(201,168,76,0.3) 70%, transparent);
+}
+.hero-content { position: relative; z-index: 2; padding-top: 6rem; }
+.hero-eyebrow {
+  font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.5rem;
+  opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+}
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 5vw, 5.5rem);
+  font-weight: 900; line-height: 1.0; margin-bottom: 0.5rem;
+  opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+}
+.hero-name em { font-style: italic; color: var(--gold); display: block; }
+.hero-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 300; font-style: italic;
+  color: var(--warm-grey); margin: 1.5rem 0 2.5rem; line-height: 1.6;
+  opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
+}
+.hero-tags {
+  display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2.5rem;
+  opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+}
+.tag {
+  border: 1px solid rgba(201,168,76,0.3); padding: 0.4rem 1rem;
+  font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--gold-light); border-radius: 2px;
+}
+.hero-cta {
+  display: flex; gap: 1rem;
+  opacity: 0; animation: fadeUp 0.8s 1s forwards;
+}
+.btn-primary {
+  background: var(--gold); color: var(--deep);
+  padding: 0.85rem 2rem; font-size: 0.78rem; letter-spacing: 0.15em;
+  text-transform: uppercase; text-decoration: none; font-weight: 500;
+  transition: background 0.3s, transform 0.2s;
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+.btn-outline {
+  border: 1px solid rgba(201,168,76,0.4); color: var(--gold);
+  padding: 0.85rem 2rem; font-size: 0.78rem; letter-spacing: 0.15em;
+  text-transform: uppercase; text-decoration: none;
+  transition: border-color 0.3s, background 0.3s, transform 0.2s;
+}
+.btn-outline:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); transform: translateY(-2px); }
+
+/* ── HERO PORTRAIT ── */
+.hero-visual {
+  position: relative; z-index: 2;
+  display: flex; justify-content: center; align-items: center;
+  opacity: 0; animation: fadeIn 1.2s 0.5s forwards;
+}
+.hero-portrait-frame { position: relative; width: 340px; height: 420px; }
+
+/*
+  ┌─────────────────────────────────────────────────────┐
+  │  HOW TO ADD YOUR PROFILE PHOTO                      │
+  │  Replace the .portrait-placeholder div below with:  │
+  │  <img src="YOUR_PHOTO.jpg" class="portrait-img" />  │
+  └─────────────────────────────────────────────────────┘
+*/
+.portrait-placeholder {
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, rgba(201,168,76,0.15) 0%, rgba(13,13,13,0.8) 100%);
+  border: 1px solid rgba(201,168,76,0.2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+  
+}
+.portrait-img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;
+  display: block;
+}
+.portrait-placeholder .monogram {
+  font-family: 'Playfair Display', serif; font-size: 5rem; font-weight: 900;
+  color: var(--gold); opacity: 0.6; line-height: 1;
+}
+.portrait-placeholder .upload-hint {
+  font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--warm-grey); text-align: center; padding: 0 2rem;
+}
+.portrait-deco {
+  position: absolute; bottom: -20px; right: -20px;
+  width: 80%; height: 80%;
+  border: 1px solid rgba(201,168,76,0.15); pointer-events: none;
+}
+.portrait-deco2 {
+  position: absolute; top: -15px; left: -15px;
+  width: 40px; height: 40px;
+  border-top: 2px solid var(--gold); border-left: 2px solid var(--gold);
+}
+.portrait-deco3 {
+  position: absolute; bottom: -15px; right: -15px;
+  width: 40px; height: 40px;
+  border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold);
+}
+
+.hero-scroll {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  opacity: 0; animation: fadeIn 1s 1.5s forwards;
+}
+.scroll-text { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--warm-grey); }
+.scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollPulse 2s infinite; }
+
+/* ═══════════════════════════════════════
+   SECTIONS COMMON
+═══════════════════════════════════════ */
+section { padding: 6rem 4rem; position: relative; }
+.section-label { font-size: 0.65rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+.section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3.5rem); font-weight: 700; line-height: 1.1; margin-bottom: 1rem; }
+.section-title em { font-style: italic; color: var(--gold); }
+.divider { width: 60px; height: 1px; background: var(--gold); margin: 1.5rem 0 3rem; }
+
+/* ═══════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════ */
+#about { background: var(--cream); color: var(--deep); }
+#about .section-label { color: var(--accent); }
+#about .section-title em { color: var(--accent); }
+#about .divider { background: var(--accent); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+.about-text p { font-size: 1rem; line-height: 1.85; color: #3a3530; margin-bottom: 1.5rem; }
+.about-text p strong { color: var(--deep); font-weight: 500; }
+.about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.stat-card { border-top: 2px solid var(--accent); padding-top: 1.5rem; }
+.stat-number { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; color: var(--deep); line-height: 1; }
+.stat-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--warm-grey); margin-top: 0.4rem; }
+
+/* ═══════════════════════════════════════
+   ROLES
+═══════════════════════════════════════ */
+#roles { background: #111; }
+.roles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 3rem; }
+.role-card {
+  background: #1a1a1a; padding: 2.5rem 2rem;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.3s, background 0.3s, transform 0.3s; cursor: default;
+}
+.role-card:hover { border-bottom-color: var(--gold); background: #1f1f1f; transform: translateY(-4px); }
+.role-icon { font-size: 2rem; margin-bottom: 1.2rem; }
+.role-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 0.8rem; color: var(--gold-light); }
+.role-desc { font-size: 0.9rem; line-height: 1.7; color: var(--warm-grey); }
+
+/* ═══════════════════════════════════════
+   ORGANIZATIONS
+═══════════════════════════════════════ */
+#organizations { background: var(--deep); }
+.orgs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+.org-card {
+  border: 1px solid rgba(201,168,76,0.15); padding: 2.5rem;
+  position: relative; overflow: hidden; transition: border-color 0.3s;
+}
+.org-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--gold); }
+.org-card:hover { border-color: rgba(201,168,76,0.4); }
+.org-badge {
+  display: inline-block; background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3);
+  color: var(--gold); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+  padding: 0.3rem 0.8rem; margin-bottom: 1.2rem;
+}
+.org-name { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; line-height: 1.2; }
+.org-role-title { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+.org-desc { font-size: 0.92rem; line-height: 1.75; color: var(--warm-grey); }
+
+/* ═══════════════════════════════════════
+   GALLERY — MY JOURNEY
+═══════════════════════════════════════ */
+#gallery { background: #0a0a0a; }
+.gallery-intro {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem; font-style: italic;
+  color: var(--warm-grey); max-width: 600px; line-height: 1.7; margin-bottom: 3rem;
+}
+
+/*
+  ┌──────────────────────────────────────────────────────────────────────────┐
+  │  HOW TO ADD YOUR PHOTOS                                                  │
+  │  Each .gallery-item has a comment showing where to put your image.       │
+  │  Replace the placeholder div with:                                       │
+  │  <img src="your-photo.jpg" alt="description" class="gallery-img" />     │
+  │  You can add as many .gallery-item divs as you like.                    │
+  └──────────────────────────────────────────────────────────────────────────┘
+*/
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: 200px;
+  gap: 6px;
+}
+.gallery-item {
+  overflow: hidden; position: relative;
+  background: #1a1a1a;
+  cursor: pointer;
+}
+/* spanning rules for magazine-style layout */
+.gallery-item:nth-child(1) { grid-column: span 7; grid-row: span 2; }
+.gallery-item:nth-child(2) { grid-column: span 5; grid-row: span 1; }
+.gallery-item:nth-child(3) { grid-column: span 5; grid-row: span 1; }
+.gallery-item:nth-child(4) { grid-column: span 4; grid-row: span 2; }
+.gallery-item:nth-child(5) { grid-column: span 4; grid-row: span 1; }
+.gallery-item:nth-child(6) { grid-column: span 4; grid-row: span 1; }
+.gallery-item:nth-child(7) { grid-column: span 5; grid-row: span 2; }
+.gallery-item:nth-child(8) { grid-column: span 3; grid-row: span 1; }
+.gallery-item:nth-child(9) { grid-column: span 4; grid-row: span 1; }
+
+.gallery-img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  display: block;
+  transition: transform 0.6s ease;
+}
+.gallery-item:hover .gallery-img { transform: scale(1.05); }
+
+.gallery-placeholder {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 0.6rem;
+  background: linear-gradient(135deg, #1f1f1f, #141414);
+  border: 1px dashed rgba(201,168,76,0.15);
+}
+.gallery-placeholder .ph-icon { font-size: 1.8rem; opacity: 0.4; }
+.gallery-placeholder .ph-label {
+  font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--warm-grey); text-align: center; padding: 0 1rem;
+}
+
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(13,13,13,0.85) 0%, transparent 50%);
+  opacity: 0; transition: opacity 0.4s;
+  display: flex; align-items: flex-end; padding: 1.2rem;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-caption {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem; font-style: italic; color: var(--off-white);
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed; inset: 0; z-index: 9998;
+  background: rgba(0,0,0,0.95);
+  display: none; align-items: center; justify-content: center;
+}
+.lightbox.open { display: flex; }
+.lightbox-img { max-width: 90vw; max-height: 90vh; object-fit: contain; }
+.lightbox-close {
+  position: absolute; top: 2rem; right: 2rem;
+  background: none; border: none; color: var(--gold);
+  font-size: 2rem; cursor: pointer; opacity: 0.7; transition: opacity 0.3s;
+}
+.lightbox-close:hover { opacity: 1; }
+
+/* ═══════════════════════════════════════
+   VIDEOS — MY VOICE
+═══════════════════════════════════════ */
+#videos { background: var(--cream); color: var(--deep); }
+#videos .section-label { color: var(--accent); }
+#videos .section-title em { color: var(--accent); }
+#videos .divider { background: var(--accent); }
+
+/*
+  ┌──────────────────────────────────────────────────────────────────────────┐
+  │  HOW TO ADD YOUR VIDEOS                                                  │
+  │                                                                          │
+  │  Option A — Your own video file:                                         │
+  │  Replace the placeholder div with:                                       │
+  │  <video controls class="video-player">                                   │
+  │    <source src="your-video.mp4" type="video/mp4" />                     │
+  │  </video>                                                                │
+  │                                                                          │
+  │  Option B — YouTube embed:                                               │
+  │  <iframe class="video-player"                                            │
+  │    src="https://www.youtube.com/embed/YOUR_VIDEO_ID"                    │
+  │    allowfullscreen></iframe>                                             │
+  │                                                                          │
+  │  Option C — TikTok/Instagram embed:                                      │
+  │  Paste the embed code from TikTok/Instagram directly                    │
+  │  inside .video-player-wrap                                               │
+  └──────────────────────────────────────────────────────────────────────────┘
+*/
+.videos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.video-card { background: white; overflow: hidden; }
+.video-player-wrap {
+  width: 100%; aspect-ratio: 16/9;
+  background: #1a1a1a;
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.video-player {
+  width: 100%; height: 100%;
+  object-fit: cover; border: none;
+  display: block;
+}
+.video-placeholder {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 0.8rem;
+  background: linear-gradient(135deg, #1a1a1a, #0d0d0d);
+  cursor: pointer;
+}
+.play-btn {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: rgba(201,168,76,0.15); border: 2px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; transition: background 0.3s, transform 0.3s;
+}
+.video-placeholder:hover .play-btn { background: rgba(201,168,76,0.3); transform: scale(1.1); }
+.video-ph-label {
+  font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--warm-grey); text-align: center;
+}
+.video-info { padding: 1.2rem 1.5rem; }
+.video-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--deep); margin-bottom: 0.4rem; }
+.video-meta { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+
+/* ═══════════════════════════════════════
+   DAILY THOUGHTS
+═══════════════════════════════════════ */
+#thoughts { background: var(--deep); }
+
+/*
+  ┌──────────────────────────────────────────────────────────────────────────┐
+  │  HOW TO ADD NEW THOUGHTS / POSTS                                         │
+  │  Copy one .thought-card block and paste it at the top of .thoughts-list │
+  │  Update the date, category, title, and body text.                       │
+  │  The newest thought should always be first.                             │
+  └──────────────────────────────────────────────────────────────────────────┘
+*/
+.thoughts-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 5rem; align-items: start; }
+.thoughts-sidebar {
+  position: sticky; top: 8rem;
+}
+.thoughts-sidebar p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; font-style: italic; line-height: 1.7;
+  color: var(--warm-grey); margin-bottom: 2rem;
+}
+.thought-filter {
+  display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1.5rem;
+}
+.filter-btn {
+  background: none; border: 1px solid rgba(201,168,76,0.2);
+  color: var(--warm-grey); font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+  padding: 0.6rem 1.2rem; text-align: left; cursor: pointer;
+  transition: all 0.3s;
+}
+.filter-btn:hover, .filter-btn.active {
+  border-color: var(--gold); color: var(--gold);
+  background: rgba(201,168,76,0.06);
+}
+.thoughts-list { display: flex; flex-direction: column; gap: 0; }
+.thought-card {
+  padding: 2.5rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  transition: padding-left 0.3s;
+  cursor: pointer;
+}
+.thought-card:hover { padding-left: 1rem; }
+.thought-meta {
+  display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;
+}
+.thought-date { font-size: 0.7rem; letter-spacing: 0.15em; color: var(--warm-grey); text-transform: uppercase; }
+.thought-category {
+  font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+  padding: 0.2rem 0.7rem;
+  border-radius: 2px;
+}
+.cat-faith     { background: rgba(201,168,76,0.12); color: var(--gold); }
+.cat-leadership{ background: rgba(184,92,56,0.12);  color: var(--accent); }
+.cat-mentalhealth { background: rgba(100,180,150,0.12); color: #72c4a0; }
+.cat-life      { background: rgba(150,130,200,0.12); color: #b0a0e0; }
+.cat-tech      { background: rgba(80,160,220,0.12);  color: #80c8f0; }
+
+.thought-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 700; line-height: 1.3;
+  margin-bottom: 0.8rem; color: var(--off-white);
+}
+.thought-excerpt { font-size: 0.92rem; line-height: 1.75; color: var(--warm-grey); max-width: 560px; }
+.thought-read-more {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  margin-top: 1rem; font-size: 0.72rem; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--gold); text-decoration: none;
+  transition: gap 0.3s;
+}
+.thought-read-more:hover { gap: 0.9rem; }
+
+/* Expanded thought modal */
+.thought-modal {
+  position: fixed; inset: 0; z-index: 9997;
+  background: rgba(0,0,0,0.92);
+  display: none; align-items: center; justify-content: center;
+  padding: 2rem;
+}
+.thought-modal.open { display: flex; }
+.thought-modal-inner {
+  background: #111; max-width: 680px; width: 100%;
+  max-height: 90vh; overflow-y: auto;
+  padding: 3rem; position: relative;
+  border: 1px solid rgba(201,168,76,0.15);
+}
+.modal-close {
+  position: absolute; top: 1.5rem; right: 1.5rem;
+  background: none; border: none; color: var(--gold);
+  font-size: 1.5rem; cursor: pointer; opacity: 0.7; transition: opacity 0.3s;
+}
+.modal-close:hover { opacity: 1; }
+.modal-title { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; margin-bottom: 0.8rem; line-height: 1.2; }
+.modal-meta { font-size: 0.7rem; letter-spacing: 0.15em; color: var(--warm-grey); text-transform: uppercase; margin-bottom: 2rem; }
+.modal-body { font-size: 1rem; line-height: 1.85; color: #ccc; }
+.modal-body p { margin-bottom: 1.2rem; }
+
+/* ═══════════════════════════════════════
+   SKILLS
+═══════════════════════════════════════ */
+#skills { background: #0a0a0a; }
+.skills-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 5rem; align-items: start; }
+.skill-group { margin-bottom: 2.5rem; }
+.skill-group-title { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+.skill-list { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.skill-pill {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  color: var(--off-white); font-size: 0.82rem; padding: 0.45rem 1rem;
+  border-radius: 2px; transition: border-color 0.3s, background 0.3s;
+}
+.skill-pill:hover { border-color: rgba(201,168,76,0.4); background: rgba(201,168,76,0.06); }
+.skills-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-style: italic; font-weight: 300;
+  line-height: 1.5; color: var(--off-white); opacity: 0.8;
+}
+.skills-quote cite {
+  display: block; font-family: 'DM Sans', sans-serif; font-size: 0.75rem;
+  font-style: normal; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); margin-top: 1.5rem;
+}
+
+/* ═══════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════ */
+#contact { background: var(--cream); color: var(--deep); }
+#contact .section-label { color: var(--accent); }
+#contact .section-title em { color: var(--accent); }
+#contact .divider { background: var(--accent); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+.contact-intro { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 300; line-height: 1.65; color: #3a3530; margin-bottom: 3rem; }
+.contact-item { display: flex; align-items: flex-start; gap: 1.2rem; padding: 1.5rem 0; border-bottom: 1px solid rgba(0,0,0,0.08); }
+.contact-item-icon { font-size: 1.2rem; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: rgba(184,92,56,0.08); border-radius: 2px; flex-shrink: 0; }
+.contact-item-label { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.25rem; }
+.contact-item-value { font-size: 0.95rem; color: var(--deep); }
+.contact-item-value a { color: var(--deep); text-decoration: none; transition: color 0.3s; }
+.contact-item-value a:hover { color: var(--accent); }
+.social-links { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+.social-link {
+  display: flex; align-items: center; gap: 1rem;
+  text-decoration: none; color: var(--deep); padding: 1.2rem 1.5rem;
+  background: white; border: 1px solid rgba(0,0,0,0.06);
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; font-size: 0.85rem;
+}
+.social-link:hover { transform: translateX(6px); border-color: rgba(184,92,56,0.3); box-shadow: 4px 0 0 var(--accent); }
+.social-link .handle { color: var(--accent); font-weight: 500; }
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer {
+  background: var(--deep); padding: 3rem 4rem;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid rgba(201,168,76,0.1);
+}
+.footer-name { font-family: 'Cormorant Garamond', serif; font-size: 1rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+.footer-copy { font-size: 0.75rem; color: var(--warm-grey); letter-spacing: 0.05em; }
+
+/* ═══════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════ */
+@keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn  { from { opacity:0; } to { opacity:1; } }
+@keyframes scrollPulse {
+  0%,100% { opacity:0.3; transform:scaleY(0.5); transform-origin:top; }
+  50%     { opacity:1; transform:scaleY(1); }
+}
+.reveal { opacity:0; transform:translateY(30px); transition:opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media (max-width: 960px) {
+  nav { padding: 1.2rem 1.5rem; }
+  .nav-links { gap: 1rem; }
+  section { padding: 4rem 1.5rem; }
+  #hero { grid-template-columns: 1fr; padding: 0 1.5rem 3rem; padding-top: 5rem; }
+  .hero-visual, .hero-line { display: none; }
+  .about-grid, .contact-grid, .orgs-grid, .thoughts-layout, .skills-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+  .roles-grid, .videos-grid { grid-template-columns: 1fr; gap: 2px; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
+  .gallery-item:nth-child(n) { grid-column: span 1; grid-row: span 1; }
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+  .thoughts-sidebar { position: static; }
+  footer { flex-direction: column; gap: 1rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ NAV ══════════════════ -->
+<nav>
+  <div class="nav-logo">Afi Constantina</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#roles">What I Do</a></li>
+    <li><a href="#organizations">Affiliations</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#thoughts">Thoughts</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Portfolio · Ghana</p>
+    <h1 class="hero-name">Constantina<br><em>Etornam Afi</em></h1>
+    <p class="hero-subtitle">Mental Health Advocate · Youth Leader<br>Data Analyst · Content Creator · Techie</p>
+    <div class="hero-tags">
+      <span class="tag">Founder, Constant Care Alliance</span>
+      <span class="tag">2nd Deputy Speaker · YIP</span>
+      <span class="tag">Computer Science</span>
+      <span class="tag">Voice Artist</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Get in Touch</a>
+      <a href="#gallery" class="btn-outline">See My Journey</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-portrait-frame">
+      <!--
+        ╔══════════════════════════════════════════════════╗
+        ║  ADD YOUR PROFILE PHOTO HERE                     ║
+        ║  Delete the .portrait-placeholder div below      ║
+        ║  and replace with:                               ║
+        ║  <img src="afi-photo.jpg"                        ║
+        ║       alt="Constantina Afi"                      ║
+        ║       class="portrait-img" />                    ║
+        ╚══════════════════════════════════════════════════╝
+      -->
+      <div class="portrait-placeholder">
+        <div class="monogram">CCA</div>
+        <p class="upload-hint" img src="Images/profile.jpeg"<br>(see comment in code)</p>
+      </div>
+      <div class="portrait-deco"></div>
+      <div class="portrait-deco2"></div>
+      <div class="portrait-deco3"></div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span class="scroll-text">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══════════════════ ABOUT ══════════════════ -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <div class="section-title">Faith-driven. <em>Purpose-led.</em></div>
+  <div class="divider"></div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I am <strong>Constantina Etornam Afi Agbenorlawoduga</strong> — a Roman Catholic who puts God first in everything I do. That faith shapes how I live, lead, and love people. I am a final-year student of the Department of Computer Science at Ho Technical University, blending a passion for technology with a heart for people.</p>
+      <p>As the founder of <strong>Constant Care Alliance</strong>, I am passionate about mental health, mindset shifts, and showing care in real ways — especially to young people. I believe small acts of care can create a big impact.</p>
+      <p>I am also working my way into the data world, learning how to analyze and tell stories with numbers. Outside of that, I manage content and social media, speak at events, write, host, and volunteer wherever I can be useful.</p>
+      <p>At the end of the day, I just want to make people feel <strong>seen, heard, and valued</strong> — with God guiding it all.</p>
+    </div>
+    <div class="about-stats reveal">
+      <div class="stat-card"><div class="stat-number">5th</div><div class="stat-label">Parliament · YIP Ghana</div></div>
+      <div class="stat-card"><div class="stat-number">2nd</div><div class="stat-label">Deputy Speaker Role</div></div>
+      <div class="stat-card"><div class="stat-number">CCA</div><div class="stat-label">Founder & Director</div></div>
+      <div class="stat-card"><div class="stat-number">Ho Technical University</div><div class="stat-label">Information & Communication Technology</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ ROLES ══════════════════ -->
+<section id="roles">
+  <div class="section-label">What I Do</div>
+  <div class="section-title">Wearing many <em>hats.</em></div>
+  <div class="divider"></div>
+  <div class="roles-grid">
+    <div class="role-card reveal"><div class="role-icon">🧠</div><div class="role-title">Mental Health Advocacy</div><p class="role-desc">As a peer counsellor and mental health advocate, I create safe spaces for young people to talk, heal, and grow. Through Constant Care Alliance, I champion mindset shifts and practical emotional support.</p></div>
+    <div class="role-card reveal"><div class="role-icon">🏛️</div><div class="role-title">Youth Parliamentary Leadership</div><p class="role-desc">Serving as 2nd Deputy Speaker of the 5th Parliament and Chairperson of the Privileges Committee at YIP, I help shape governance, debate, and youth civic engagement in Ghana.</p></div>
+    <div class="role-card reveal"><div class="role-icon">📊</div><div class="role-title">Data Science</div><p class="role-desc">Currently building expertise in data analytics — using data to uncover stories, inform decisions, and drive meaningful change. Numbers are just people with their emotion stripped away.</p></div>
+    <div class="role-card reveal"><div class="role-icon">🎙️</div><div class="role-title">Public Speaking & Voiceover</div><p class="role-desc">A seasoned public speaker and voice-over artist, I take to stages, microphones, and screens to communicate ideas, inspire audiences, and bring scripts to life with warmth.</p></div>
+    <div class="role-card reveal"><div class="role-icon">✍️</div><div class="role-title">Writing & Content Management</div><p class="role-desc">From thoughtful long-form writing to social media content strategy, I create and manage content that educates, engages, and builds communities online and offline.</p></div>
+    <div class="role-card reveal"><div class="role-icon">💻</div><div class="role-title">Computer Science</div><p class="role-desc">A final-year Computer Science student at Ho Technical University, bridging the gap between people-centred work and digital innovation.</p></div>
+  </div>
+</section>
+
+<!-- ══════════════════ ORGANIZATIONS ══════════════════ -->
+<section id="organizations">
+  <div class="section-label">Affiliations</div>
+  <div class="section-title">Communities I <em>build.</em></div>
+  <div class="divider"></div>
+  <div class="orgs-grid">
+    <div class="org-card reveal">
+      <div class="org-badge">Founder & Director</div>
+      <div class="org-name">Constant Care Alliance</div>
+      <div class="org-role-title">Founder</div>
+      <p class="org-desc">A youth-focused initiative dedicated to mental health awareness, peer counselling, and practical emotional support. Built on the conviction that small acts of genuine care create outsized impact.</p>
+    </div>
+    <div class="org-card reveal">
+      <div class="org-badge">2nd Deputy Speaker · 5th Parliament</div>
+      <div class="org-name">Youth Impact Parliament (YIP)</div>
+      <div class="org-role-title">2nd Deputy Speaker &amp; Chairperson, Privileges Committee</div>
+      <p class="org-desc">Ghana's First Bicameral Youth Legislature, recognised by the Parliament of Ghana. YIP grooms young leaders in parliamentary processes, public speaking, and civic engagement across Africa.</p>
+    </div>
+    <div class="org-card reveal">
+      <div class="org-badge">Academic</div>
+      <div class="org-name">Ho Technical University</div>
+      <div class="org-role-title">Final Year · Department of Computer Science</div>
+      <p class="org-desc">Pursuing a degree in Computer Science at Ho Technical University in the Volta Region of Ghana, combining technical rigour with a passion for social impact.</p>
+    </div>
+    <div class="org-card reveal">
+      <div class="org-badge">Volunteer</div>
+      <div class="org-name">Community & Event Engagements</div>
+      <div class="org-role-title">Speaker · Host · Volunteer</div>
+      <p class="org-desc">Beyond formal roles, Afi volunteers at events, speaks at forums, and shows up wherever her skills can be useful — from campus initiatives to national conferences.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ GALLERY ══════════════════ -->
+<section id="gallery">
+  <div class="section-label">My Journey</div>
+  <div class="section-title">Moments that <em>matter.</em></div>
+  <div class="divider"></div>
+  <p class="gallery-intro reveal">A visual diary — events, advocacy, leadership moments, and everything in between.</p>
+
+  <!--
+    ╔════════════════════════════════════════════════════════════════╗
+    ║  HOW TO ADD YOUR PHOTOS TO THE GALLERY                        ║
+    ║                                                                ║
+    ║  For each photo, replace the .gallery-placeholder div with:   ║
+    ║  <img src="your-photo.jpg"                                    ║
+    ║       alt="Caption for this photo"                            ║
+    ║       class="gallery-img"                                     ║
+    ║       onclick="openLightbox(this.src)" />                     ║
+    ║                                                                ║
+    ║  Change the .gallery-caption text to describe each photo.     ║
+    ║  Add more .gallery-item divs to add more photos.              ║
+    ╚════════════════════════════════════════════════════════════════╝
+  -->
+  <div class="gallery-grid">
+
+    <div class="gallery-item reveal" onclick="openLightbox(this.querySelector('img, .gallery-placeholder'))">
+      <!-- PHOTO 1 (large, top-left) — e.g. a keynote or stage photo -->
+      <div class="gallery-placeholder"><div class="ph-icon">📸</div><div class="ph-label" img src="Speaker yip.jpeg"alt="Caption for this photo"  onclick="openLightbox(this.src)"<br></div></div>
+      <div class="gallery-overlay"><span class="gallery-caption">On stage — YIP Parliament</span></div>
+    </div>
+
+    <div class="gallery-item reveal">
+      <!-- PHOTO 2 — e.g. CCA event -->
+      <div class="gallery-placeholder"><div class="ph-icon">🌿</div><div class="ph-label" img src="barcamp.jpeg"</div></div>
+      <div class="gallery-overlay"><span class="gallery-caption">Speaking at BarCamp Ho 25 - Constant Care Alliance</span></div>
+    </div>
+
+    <div class="gallery-item reveal">
+      <!-- PHOTO 3 — e.g. campus or university -->
+      <div class="gallery-placeholder"><div class="ph-icon">🎓</div><div class="ph-label" img src="manifesto side.jpeg"</div></div>
+      <div class="gallery-overlay"><span class="gallery-caption">Hosting of 2025/2026 SRC Manifesto Reading at Ho Technical University</span></div>
+    </div>
+
+    <div class="gallery-item reveal">
+      <!-- PHOTO 4 (tall) — e.g. a portrait or panel -->
+      <div class="gallery-placeholder"><div class="ph-icon">🏛️</div><div class="ph-label">Parliamentary session</div></div>
+      <div class="gallery-overlay"><span class="gallery-caption">YIP 5th Parliament</span></div>
+    </div>
+
+    <div class="gallery-item reveal">
+      <!-- PHOTO 5 -->
+      <div class="gallery-placeholder"><div class="ph-icon">🎙️</div><div class="ph-label">Speaking or voiceover</div></div>
+      <div class="gallery-overlay"><span class="gallery-caption">Public speaking</span></div>
+    </div>
+
+    <div class="gallery-item reveal">
+      <!-- PHOTO 6 -->
+      <div class="gallery-placeholder"><div class="ph-icon">✨</div><div class="ph-label">A special moment</div></div>
+      <div class="gallery-overlay"><span class="gallery-caption">A cherished memory</span></div>
+    </div>
+
+    <div class="gallery-item reveal">
+      <!-- PHOTO 7 (tall) -->
+      <div class="gallery-placeholder"><div class="ph-icon">🤝</div><div class="ph-label">Collaboration or community</div></div>
+      <div class="gallery-overlay"><span class="gallery-caption">Building community</span></div>
+    </div>
+
+    <div class="gallery-item reveal">
+      <!-- PHOTO 8 -->
+      <div class="gallery-placeholder"><div class="ph-icon">🌍</div><div class="ph-label">Advocacy moment</div></div>
+      <div class="gallery-overlay"><span class="gallery-caption">Advocacy work</span></div>
+    </div>
+
+    <div class="gallery-item reveal">
+      <!-- PHOTO 9 -->
+      <div class="gallery-placeholder"><div class="ph-icon">💛</div><div class="ph-label">Candid / personal</div></div>
+      <div class="gallery-overlay"><span class="gallery-caption">A candid moment</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+</div>
+
+<!-- ══════════════════ VIDEOS ══════════════════ -->
+<section id="videos">
+  <div class="section-label">My Voice & Work</div>
+  <div class="section-title">Watch me <em>in action.</em></div>
+  <div class="divider"></div>
+
+  <!--
+    ╔════════════════════════════════════════════════════════════════╗
+    ║  HOW TO ADD YOUR VIDEOS                                        ║
+    ║                                                                ║
+    ║  YouTube: Replace .video-placeholder with:                    ║
+    ║  <iframe class="video-player"                                  ║
+    ║    src="https://www.youtube.com/embed/VIDEO_ID"               ║
+    ║    allowfullscreen></iframe>                                   ║
+    ║                                                                ║
+    ║  Your own file: Replace with:                                  ║
+    ║  <video controls class="video-player">                        ║
+    ║    <source src="video.mp4" type="video/mp4" />               ║
+    ║  </video>                                                      ║
+    ║                                                                ║
+    ║  Update .video-title and .video-meta for each card.           ║
+    ╚════════════════════════════════════════════════════════════════╝
+  -->
+  <div class="videos-grid">
+
+    <div class="video-card reveal">
+      <div class="video-player-wrap">
+        <!-- VIDEO 1 — e.g. a speech or YIP session -->
+        <div class="video-placeholder">
+          <div class="play-btn">▶</div>
+          <div class="video-ph-label">Add video here<br>(see code comments)</div>
+        </div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">YIP Parliamentary Address</div>
+        <div class="video-meta">Leadership · 2024</div>
+      </div>
+    </div>
+
+    <div class="video-card reveal">
+      <div class="video-player-wrap">
+        <!-- VIDEO 2 — e.g. CCA campaign or mental health talk -->
+        <div class="video-placeholder">
+          <div class="play-btn">▶</div>
+          <div class="video-ph-label">Add video here<br>(see code comments)</div>
+        </div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">Constant Care Alliance Campaign</div>
+        <div class="video-meta">Mental Health · 2024</div>
+      </div>
+    </div>
+
+    <div class="video-card reveal">
+      <div class="video-player-wrap">
+        <!-- VIDEO 3 — e.g. voiceover reel, TikTok, or event hosting -->
+        <div class="video-placeholder">
+          <div class="play-btn">▶</div>
+          <div class="video-ph-label">Add video here<br>(see code comments)</div>
+        </div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">Event Hosting / Voiceover Reel</div>
+        <div class="video-meta">Speaking · 2024</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════ DAILY THOUGHTS ══════════════════ -->
+<section id="thoughts">
+  <div class="section-label">Daily Thoughts</div>
+  <div class="section-title">Words from <em>the heart.</em></div>
+  <div class="divider"></div>
+
+  <div class="thoughts-layout">
+    <div class="thoughts-sidebar reveal">
+      <p>"Writing is how I process the world — my thoughts on faith, leadership, life, and everything in between."</p>
+      <div class="thought-filter">
+        <button class="filter-btn active" onclick="filterThoughts('all', this)">All</button>
+        <button class="filter-btn" onclick="filterThoughts('faith', this)">Faith</button>
+        <button class="filter-btn" onclick="filterThoughts('leadership', this)">Leadership</button>
+        <button class="filter-btn" onclick="filterThoughts('mentalhealth', this)">Mental Health</button>
+        <button class="filter-btn" onclick="filterThoughts('life', this)">Life</button>
+        <button class="filter-btn" onclick="filterThoughts('tech', this)">Tech</button>
+      </div>
+    </div>
+
+    <div class="thoughts-list" id="thoughts-list">
+      <!--
+        ╔════════════════════════════════════════════════════════════════╗
+        ║  HOW TO ADD A NEW THOUGHT / POST                               ║
+        ║                                                                ║
+        ║  Copy the block below, paste it at the TOP of this list,      ║
+        ║  and update:                                                   ║
+        ║  1. data-category → one of: faith / leadership /              ║
+        ║                     mentalhealth / life / tech                 ║
+        ║  2. .thought-date → the date you wrote it                     ║
+        ║  3. .thought-category class → cat-{category}                  ║
+        ║  4. .thought-title → your post title                          ║
+        ║  5. .thought-excerpt → a short teaser (2-3 sentences)         ║
+        ║  6. data-full → the full post text (inside data-full="...")   ║
+        ║  7. data-fulltitle → same as the title                        ║
+        ╚════════════════════════════════════════════════════════════════╝
+      -->
+
+      <div class="thought-card"
+           data-category="faith"
+           data-fulltitle="God first — always"
+           data-full="Being a Roman Catholic isn't just a label I carry — it's the anchor of everything I do. When I founded Constant Care Alliance, when I stepped up at YIP, when I write, when I speak — God is always at the centre of it all. I have learnt that putting Him first doesn't mean the journey gets easier. It means the journey gets purposeful. And purpose is what keeps me going on the hard days.">
+        <div class="thought-meta">
+          <span class="thought-date">March 2025</span>
+          <span class="thought-category cat-faith">Faith</span>
+        </div>
+        <div class="thought-title">God first — always</div>
+        <div class="thought-excerpt">Being a Roman Catholic isn't just a label I carry — it's the anchor of everything I do. When I founded Constant Care Alliance, when I stepped up at YIP, when I write or speak — God is at the centre.</div>
+        <a class="thought-read-more" onclick="openThought(this.closest('.thought-card'))">Read more →</a>
+      </div>
+
+      <div class="thought-card"
+           data-category="mentalhealth"
+           data-fulltitle="Why we don't talk about it enough"
+           data-full="Mental health in Ghana is still treated like a secret. We tell people to 'pray through it', 'man up', or 'be grateful'. And while faith and gratitude have their place — they are not substitutes for genuine care, professional help, and safe spaces. That's why I started Constant Care Alliance. Because I believe that if we can change the conversation, we can change lives. You are not weak for struggling. You are human.">
+        <div class="thought-meta">
+          <span class="thought-date">February 2025</span>
+          <span class="thought-category cat-mentalhealth">Mental Health</span>
+        </div>
+        <div class="thought-title">Why we don't talk about it enough</div>
+        <div class="thought-excerpt">Mental health in Ghana is still treated like a secret. We tell people to 'pray through it' or 'man up'. But silence never healed anyone. Safe spaces do.</div>
+        <a class="thought-read-more" onclick="openThought(this.closest('.thought-card'))">Read more →</a>
+      </div>
+
+      <div class="thought-card"
+           data-category="leadership"
+           data-fulltitle="On being 2nd Deputy Speaker"
+           data-full="People ask me what it feels like to sit in that chair at YIP. Honestly? It feels like responsibility. Not the kind that scares you — the kind that sharpens you. Every time we debate, every time the chamber comes to order, I am reminded that leadership is not about titles. It is about service. About making the space work for everyone in the room. I carry that into everything I do.">
+        <div class="thought-meta">
+          <span class="thought-date">January 2025</span>
+          <span class="thought-category cat-leadership">Leadership</span>
+        </div>
+        <div class="thought-title">On being 2nd Deputy Speaker</div>
+        <div class="thought-excerpt">People ask what it feels like to sit in that chair at YIP. Honestly? It feels like responsibility. Not the kind that scares you — the kind that sharpens you.</div>
+        <a class="thought-read-more" onclick="openThought(this.closest('.thought-card'))">Read more →</a>
+      </div>
+
+      <div class="thought-card"
+           data-category="tech"
+           data-fulltitle="Why a people-person chose Computer Science"
+           data-full="Everyone who knows me knows I am a people person. So why Computer Science? Because technology — done right — is the most powerful tool we have to reach more people, faster. Data can reveal who is being left behind. Code can build the platforms that bring communities together. I chose CS because I believe tech with empathy is the future. And I intend to be part of building that future.">
+        <div class="thought-meta">
+          <span class="thought-date">December 2024</span>
+          <span class="thought-category cat-tech">Tech</span>
+        </div>
+        <div class="thought-title">Why a people-person chose Computer Science</div>
+        <div class="thought-excerpt">Everyone who knows me knows I am a people person. So why Computer Science? Because technology — done right — is the most powerful tool we have to reach more people, faster.</div>
+        <a class="thought-read-more" onclick="openThought(this.closest('.thought-card'))">Read more →</a>
+      </div>
+
+      <div class="thought-card"
+           data-category="life"
+           data-fulltitle="On being seen"
+           data-full="I have always believed that every person deserves to feel seen. Not just noticed — truly seen. Seen in their complexity, in their struggle, in their potential. That belief is at the root of every role I play. When I facilitate a session, host an event, or simply listen to someone — my only goal is that they walk away feeling like they matter. Because they do.">
+        <div class="thought-meta">
+          <span class="thought-date">November 2024</span>
+          <span class="thought-category cat-life">Life</span>
+        </div>
+        <div class="thought-title">On being seen</div>
+        <div class="thought-excerpt">Every person deserves to feel seen. Not just noticed — truly seen. In their complexity, their struggle, their potential. That belief sits at the root of everything I do.</div>
+        <a class="thought-read-more" onclick="openThought(this.closest('.thought-card'))">Read more →</a>
+      </div>
+
+    </div><!-- /thoughts-list -->
+  </div>
+</section>
+
+<!-- Thought modal -->
+<div class="thought-modal" id="thought-modal" onclick="closeThought(event)">
+  <div class="thought-modal-inner">
+    <button class="modal-close" onclick="document.getElementById('thought-modal').classList.remove('open')">✕</button>
+    <div class="modal-title" id="modal-title"></div>
+    <div class="modal-meta" id="modal-meta"></div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ══════════════════ SKILLS ══════════════════ -->
+<section id="skills">
+  <div class="section-label">Skills & Expertise</div>
+  <div class="section-title">The tools of <em>my trade.</em></div>
+  <div class="divider"></div>
+  <div class="skills-layout">
+    <div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Advocacy & Leadership</div>
+        <div class="skill-list">
+          <span class="skill-pill">Mental Health Advocacy</span>
+          <span class="skill-pill">Peer Counselling</span>
+          <span class="skill-pill">Parliamentary Procedure</span>
+          <span class="skill-pill">Youth Leadership</span>
+          <span class="skill-pill">Civic Engagement</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Communication</div>
+        <div class="skill-list">
+          <span class="skill-pill">Public Speaking</span>
+          <span class="skill-pill">Voiceover</span>
+          <span class="skill-pill">Writing</span>
+          <span class="skill-pill">Content Management</span>
+          <span class="skill-pill">Social Media</span>
+          <span class="skill-pill">Hosting / MC</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Technology & Data</div>
+        <div class="skill-list">
+          <span class="skill-pill">Computer Science</span>
+          <span class="skill-pill">Data Analysis</span>
+          <span class="skill-pill">Data Storytelling</span>
+          <span class="skill-pill">Web Development</span>
+        </div>
+      </div>
+    </div>
+    <div class="skills-quote reveal">
+      "I just want to make people feel seen, heard and valued — with God guiding it all."
+      <cite>— Constantina Etornam Afi</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ CONTACT ══════════════════ -->
+<section id="contact">
+  <div class="section-label">Get in Touch</div>
+  <div class="section-title">Let's <em>connect.</em></div>
+  <div class="divider"></div>
+  <div class="contact-grid">
+    <div>
+      <p class="contact-intro reveal">Whether it's a speaking engagement, a collaboration, mental health work, or just a conversation — reach out. I'd love to hear from you.</p>
+      <div class="contact-item reveal">
+        <div class="contact-item-icon">📞</div>
+        <div><div class="contact-item-label">Phone</div><div class="contact-item-value"><a href="tel:+233533154865">0533 154 865</a></div></div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-item-icon">✉️</div>
+        <div><div class="contact-item-label">Email</div><div class="contact-item-value"><a href="mailto:aficonstantina@gmail.com">aficonstantina@gmail.com</a></div></div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-item-icon">📍</div>
+        <div><div class="contact-item-label">Location</div><div class="contact-item-value">Ho, Volta Region · Ghana</div></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="section-label" style="margin-bottom:1rem;">Social Media</div>
+      <div class="social-links">
+        <a href="https://instagram.com/aficonstantina" target="_blank" class="social-link"><span>📸</span><span>Instagram &nbsp;·&nbsp; <span class="handle">@aficonstantina</span></span></a>
+        <a href="https://twitter.com/aficonstantina" target="_blank" class="social-link"><span>🐦</span><span>X (Twitter) &nbsp;·&nbsp; <span class="handle">@aficonstantina</span></span></a>
+        <a href="https://tiktok.com/@aficonstantina" target="_blank" class="social-link"><span>🎵</span><span>TikTok &nbsp;·&nbsp; <span class="handle">@aficonstantina</span></span></a>
+        <a href="https://www.facebook.com/constantina.etornam" target="_blank" class="social-link"><span>👤</span><span>Facebook &nbsp;·&nbsp; <span class="handle">Constantina Etornam</span></span></a>
+        <a href="https://www.linkedin.com/in/constantina-etornam-afi-agbenorlawoduga-91961926a/" target="_blank" class="social-link"><span>💼</span><span>LinkedIn &nbsp;·&nbsp; <span class="handle">Constantina Etornam Afi</span></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer>
+  <div class="footer-name">Constantina Etornam Afi Agbenorlawoduga</div>
+  <div class="footer-copy">© 2025 · Made with faith & purpose · Ghana</div>
+</footer>
+
+<!-- ══════════════════ SCRIPTS ══════════════════ -->
+<script>
+/* ── Scroll Reveal ── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+document.querySelectorAll('.role-card').forEach((c, i) => { c.style.transitionDelay = `${i * 0.08}s`; });
+
+/* ── Lightbox ── */
+function openLightbox(el) {
+  if (!el || el.tagName !== 'IMG') return;
+  document.getElementById('lightbox-img').src = el.src;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeLightbox(); closeThought(); } });
+
+/* ── Thoughts Filter ── */
+function filterThoughts(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.thought-card').forEach(card => {
+    const show = cat === 'all' || card.dataset.category === cat;
+    card.style.display = show ? '' : 'none';
+    card.style.opacity = show ? '' : '0';
+  });
+}
+
+/* ── Thoughts Modal ── */
+function openThought(card) {
+  document.getElementById('modal-title').textContent = card.dataset.fulltitle;
+  const meta = card.querySelector('.thought-meta').cloneNode(true);
+  document.getElementById('modal-meta').innerHTML = '';
+  document.getElementById('modal-meta').appendChild(meta);
+  const paras = card.dataset.full.split('\n\n').filter(Boolean);
+  document.getElementById('modal-body').innerHTML = paras.map(p => `<p>${p.trim()}</p>`).join('');
+  document.getElementById('thought-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeThought(e) {
+  if (!e || e.target === document.getElementById('thought-modal')) {
+    document.getElementById('thought-modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+</script>
+
+</body>
+</html>
